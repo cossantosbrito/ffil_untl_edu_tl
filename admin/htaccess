@@ -1,0 +1,122 @@
+<IfModule mod_rewrite.c>
+RewriteEngine on
+RewriteCond %{HTTPS} on
+RewriteRule ^login.html$ index.php [L]
+RewriteRule ^auth.html$ login_check.php [L]
+RewriteRule ^home.html$ base.php?module=home [L]
+RewriteRule ^users.html$ base.php?module=users [L]
+RewriteRule ^users-add.html$ base.php?module=users&act=add [L]
+RewriteRule ^users-edit-(.*)\.html$ base.php?module=users&act=edit&hashed=$1 [L]
+RewriteRule ^users-update.html$ base.php?module=users&act=edit2 [L]
+RewriteRule ^users-changepassword.html$ base.php?module=users&act=changepassword [L]
+
+RewriteRule ^about.html$ base.php?module=about [L]
+RewriteRule ^about-edit-(.*)\.html$ base.php?module=about&act=edit&id=$1 [L]
+RewriteRule ^about-image.html$ base.php?module=about&act=image [L]
+RewriteRule ^about-orgchart.html$ base.php?module=about&act=orgchart [L]
+
+RewriteRule ^contact.html$ base.php?module=contact [L]
+RewriteRule ^contact-edit-(.*)\.html$ base.php?module=contact&act=edit&id=$1 [L]
+
+RewriteRule ^contact.html$ base.php?module=contact [L]
+RewriteRule ^contact-edit-(.*)\.html$ base.php?module=contact&act=edit&id=$1 [L]
+
+RewriteRule ^department.html$ base.php?module=department [L]
+RewriteRule ^department-add.html$ base.php?module=department&act=add [L]
+RewriteRule ^department-edit-(.*)\.html$ base.php?module=department&act=edit&hashed=$1 [L]
+RewriteRule ^department-detail-(.*)\.html$ base.php?module=department&act=detail&hashed=$1 [L]
+RewriteRule ^depabout-edit-(.*)\.html$ base.php?module=depabout&act=edit&hashed=$1 [L]
+RewriteRule ^depabout-image-(.*)\.html$ base.php?module=depabout&act=image&hashed=$1 [L]
+RewriteRule ^depcontact-edit-(.*)\.html$ base.php?module=depcontact&act=edit&hashed=$1 [L]
+RewriteRule ^depcontact-file-(.*)\.html$ base.php?module=depcontact&act=file&hashed=$1 [L]
+
+RewriteRule ^staff.html$ base.php?module=staff [L]
+RewriteRule ^staff-lecturer.html$ base.php?module=staff&act=lecturer [L]
+RewriteRule ^staff-administrative.html$ base.php?module=staff&act=administrative [L]
+RewriteRule ^staff-add.html$ base.php?module=staff&act=add [L]
+RewriteRule ^staff-edit-(.*)\.html$ base.php?module=staff&act=edit&hashed=$1 [L]
+RewriteRule ^staff-detail-(.*)\.html$ base.php?module=staff&act=detail&hashed=$1 [L]
+RewriteRule ^staff-enable-(.*)\.html$ base.php?module=staff&act=enable&hashed=$1 [L]
+RewriteRule ^staff-disable-(.*)\.html$ base.php?module=staff&act=disable&hashed=$1 [L]
+RewriteRule ^staff-position-(.*)\-(.*)\.html$ base.php?module=staff&act=position&hashed=$1&staffposid=$2 [L]
+RewriteRule ^staff-department-(.*)\-(.*)\.html$ base.php?module=staff&act=department&hashed=$1&staffdepid=$2 [L]
+RewriteRule ^staff-grade-(.*)\-(.*)\.html$ base.php?module=staff&act=grade&hashed=$1&staffgradeid=$2 [L]
+
+RewriteRule ^staffacademic-add-(.*)\.html$ base.php?module=staffacademic&act=add&hashed=$1 [L]
+RewriteRule ^staffacademic-edit-(.*)\-(.*)\.html$ base.php?module=staffacademic&act=edit&hashed=$1&staffacaid=$2 [L]
+
+RewriteRule ^student.html$ base.php?module=student [L]
+RewriteRule ^student-add.html$ base.php?module=student&act=add [L]
+RewriteRule ^student-edit-(.*)\.html$ base.php?module=student&act=edit&hashed=$1 [L]
+
+RewriteRule ^infras.html$ base.php?module=infras [L]
+RewriteRule ^infras-add.html$ base.php?module=infras&act=add [L]
+RewriteRule ^infras-edit-(.*)\.html$ base.php?module=infras&act=edit&hashed=$1 [L]
+
+RewriteRule ^news.html$ base.php?module=news [L]
+RewriteRule ^news-add.html$ base.php?module=news&act=add [L]
+RewriteRule ^news-edit-(.*)\.html$ base.php?module=news&act=edit&hashed=$1 [L]
+RewriteRule ^news-detail-(.*)\.html$ base.php?module=news&act=detail&hashed=$1 [L]
+
+RewriteRule ^news_images.html$ base.php?module=news_images [L]
+RewriteRule ^news_images-add-(.*)\.html$ base.php?module=news_images&act=add&hashed=$1 [L]
+RewriteRule ^news_images-edit-(.*)\-(.*)\.html$ base.php?module=news_images&act=edit&newshashed=$1&hashed=$2 [L]
+
+RewriteRule ^program.html$ base.php?module=program [L]
+RewriteRule ^program-add.html$ base.php?module=program&act=add [L]
+RewriteRule ^program-edit-(.*)\.html$ base.php?module=program&act=edit&hashed=$1 [L]
+RewriteRule ^program-detail-(.*)\-(.*)\.html$ base.php?module=program&act=detail&hashed=$1&seo=$2 [L]
+RewriteRule ^program-image-(.*)\.html$ base.php?module=program&act=image&hashed=$1 [L]
+RewriteRule ^program-file-(.*)\.html$ base.php?module=program&act=file&hashed=$1 [L]
+
+RewriteRule ^announce.html$ base.php?module=announce [L]
+RewriteRule ^announce-add.html$ base.php?module=announce&act=add [L]
+RewriteRule ^announce-edit-(.*)\.html$ base.php?module=announce&act=edit&hashed=$1 [L]
+RewriteRule ^announce-detail-(.*)\.html$ base.php?module=announce&act=detail&hashed=$1 [L]
+RewriteRule ^announce-image-(.*)\.html$ base.php?module=announce&act=image&hashed=$1 [L]
+RewriteRule ^announce-file-(.*)\.html$ base.php?module=announce&act=file&hashed=$1 [L]
+RewriteRule ^announce-pdf-(.*)\.html$ base.php?module=announce&act=pdf&hashed=$1 [L]
+
+RewriteRule ^testimony.html$ base.php?module=testimony [L]
+RewriteRule ^testimony-add.html$ base.php?module=testimony&act=add [L]
+RewriteRule ^testimony-edit-(.*)\.html$ base.php?module=testimony&act=edit&hashed=$1 [L]
+RewriteRule ^testimony-detail-(.*)\.html$ base.php?module=testimony&act=detail&hashed=$1 [L]
+
+RewriteRule ^legaldoc.html$ base.php?module=legaldoc [L]
+RewriteRule ^legaldoc-add.html$ base.php?module=legaldoc&act=add [L]
+RewriteRule ^legaldoc-edit-(.*)\.html$ base.php?module=legaldoc&act=edit&hashed=$1 [L]
+RewriteRule ^legaldoc-detail-(.*)\.html$ base.php?module=legaldoc&act=detail&hashed=$1 [L]
+RewriteRule ^legaldoc-pdf-(.*)\.html$ base.php?module=legaldoc&act=pdf&hashed=$1 [L]
+
+RewriteRule ^academiccal.html$ base.php?module=academiccal [L]
+RewriteRule ^academiccal-add.html$ base.php?module=academiccal&act=add [L]
+RewriteRule ^academiccal-edit-(.*)\.html$ base.php?module=academiccal&act=edit&hashed=$1 [L]
+RewriteRule ^academiccal-detail-(.*)\.html$ base.php?module=academiccal&act=detail&hashed=$1 [L]
+RewriteRule ^academiccal-pdf-(.*)\.html$ base.php?module=academiccal&act=pdf&hashed=$1 [L]
+
+RewriteRule ^banner.html$ base.php?module=banner [L]
+RewriteRule ^banner-add.html$ base.php?module=banner&act=add [L]
+
+RewriteRule ^alumni.html$ base.php?module=alumni [L]
+RewriteRule ^alumni-add.html$ base.php?module=alumni&act=add [L]
+RewriteRule ^alumni-edit-(.*)\.html$ base.php?module=alumni&act=edit&hashed=$1 [L]
+
+RewriteRule ^cooperation.html$ base.php?module=cooperation [L]
+RewriteRule ^cooperation-add.html$ base.php?module=cooperation&act=add [L]
+RewriteRule ^cooperation-edit-(.*)\.html$ base.php?module=cooperation&act=edit&hashed=$1 [L]
+RewriteRule ^cooperation-detail-(.*)\.html$ base.php?module=cooperation&act=detail&hashed=$1 [L]
+RewriteRule ^cooperation-image-(.*)\.html$ base.php?module=cooperation&act=image&hashed=$1 [L]
+
+RewriteRule ^publication.html$ base.php?module=publication [L]
+RewriteRule ^publication-add.html$ base.php?module=publication&act=add [L]
+RewriteRule ^publication-detail-(.*)\.html$ base.php?module=publication&act=detail&hashed=$1 [L]
+RewriteRule ^publication-edit-(.*)\.html$ base.php?module=publication&act=edit&hashed=$1 [L]
+RewriteRule ^publication-file-(.*)\.html$ base.php?module=publication&act=file&hashed=$1 [L]
+
+RewriteRule ^projects.html$ base.php?module=projects [L]
+RewriteRule ^projects-add.html$ base.php?module=projects&act=add [L]
+RewriteRule ^projects-edit-(.*)\.html$ base.php?module=projects&act=edit&hashed=$1 [L]
+RewriteRule ^projects-detail-(.*)\-(.*)\.html$ base.php?module=projects&act=detail&hashed=$1&themeseo=$2 [L]
+RewriteRule ^projects-file-(.*)\.html$ base.php?module=projects&act=file&hashed=$1 [L]
+
+</IfModule>

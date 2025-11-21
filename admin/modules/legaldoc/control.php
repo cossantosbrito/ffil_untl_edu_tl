@@ -1,0 +1,83 @@
+<?php
+error_reporting(0);
+session_start();
+include_once '../../include/class.php';
+include_once '../../include/class2.php';
+include_once '../../include/f_seo.php';
+include_once '../../include/f_thumb.php';
+
+$login 		= new Login();
+$legaldoc	= new Legaldoc();
+$injection 	= new Injection();
+
+$userid	= $_SESSION['userid'];
+
+
+if (!$login->get_sesi())
+{
+header("location:index.html");
+}
+	
+$module=$_GET['module'];
+$act=$_GET['act'];
+
+if ($module=='legaldoc' AND $act=='input'){
+	$lastid 		= $injection->anti_injection($_POST['lastid']);
+	$hashed			= md5($lastid);
+	$title 			= $injection->anti_injection($_POST['title']);
+	$titleseo 		= seo_title($title);
+	$content 		= $injection->anti_injection($_POST['content']);
+	$datetime		= date("Y-m-d H:i:s");
+	$file_location 	= $_FILES['fupload']['tmp_name'];
+	$file_type 		= $_FILES['fupload']['type'];
+	$file_name 		= $_FILES['fupload']['name'];
+	$extension 		= pathinfo($file_name, PATHINFO_EXTENSION);
+	$time 			= time();
+	//$unique_fname	= None;
+	if (!empty($file_location)){
+		$unique_fname 	= $hashed.'-'.$time.'.'.$extension;
+		uploadLegaldoc($unique_fname);
+	}
+	// echo "$lastid|$title|$titleseo|content|$unique_fname|$datetime|$userid|$hashed";
+	$legaldoc->inputLegaldoc($lastid,$title,$titleseo,$content,$unique_fname,$datetime,$userid,$hashed);
+	header('location:../../'.$module.'-detail-'.$hashed.'.html');
+}
+elseif ($module=='legaldoc' AND $act=='update'){
+	$hashed 		= $injection->anti_injection($_POST['hashed']);
+	$title 			= $injection->anti_injection($_POST['title']);
+	$titleseo 		= seo_title($title);
+	$content 		= $injection->anti_injection($_POST['content']);
+	$datetime		= date("Y-m-d H:i:s");
+	$file			= $legaldoc->viewLegaldocEdit('file',$hashed);
+	
+	$file_location 	= $_FILES['fupload']['tmp_name'];
+	$file_type 		= $_FILES['fupload']['type'];
+	$file_name 		= $_FILES['fupload']['name'];
+	$extension 		= pathinfo($file_name, PATHINFO_EXTENSION);
+	$time 			= time();
+	$unique_fname 	= $hashed.'-'.$time.'.'.$extension;
+	if (!empty($file_location)){
+		unlink ("../../../media/legaldoc/$file");
+		uploadLegaldoc($unique_fname);
+		$legaldoc->updateLegaldoc($hashed,$title,$titleseo,$content,$unique_fname,$datetime,$userid);
+	} else {
+		$legaldoc->updateLegaldoc($hashed,$title,$titleseo,$content,$file,$datetime,$userid);
+	}
+	header('location:../../'.$module.'-detail-'.$hashed.'.html');
+}
+elseif ($module=='legaldoc' AND $act=='enable'){
+	$hashed 	= $injection->anti_injection($_GET['hashed']);
+	$legaldoc->enableLegaldoc($hashed);
+	header('location:../../'.$module.'-detail-'.$hashed.'.html');
+}
+elseif ($module=='legaldoc' AND $act=='disable'){
+	$hashed 	= $injection->anti_injection($_GET['hashed']);
+	$legaldoc->disableLegaldoc($hashed);
+	header('location:../../'.$module.'-detail-'.$hashed.'.html');
+}
+elseif ($module=='legaldoc' AND $act=='publish'){
+	$hashed 	= $injection->anti_injection($_GET['hashed']);
+	$legaldoc->publishLegaldoc($hashed);
+	header('location:../../'.$module.'-detail-'.$hashed.'.html');
+}
+?>

@@ -1,0 +1,2 @@
+ALTER TABLE `t_team`
+  ADD CONSTRAINT `t_team_ibfk_1` FOREIGN KEY (`position_id`) REFERENCES `t_team_pos` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;

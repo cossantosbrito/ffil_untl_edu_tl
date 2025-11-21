@@ -1,0 +1,53 @@
+<IfModule mod_rewrite.c>
+RewriteEngine on
+RewriteCond %{HTTPS} on
+RewriteRule ^home-(.*)\.html$ base.php?module=home&lang=$1 [L]
+RewriteRule ^about-(.*)\.html$ inner_page.php?module=about&lang=$1 [L]
+RewriteRule ^faculty_structure-(.*)\.html$ inner_page.php?module=faculty_structure&lang=$1 [L]
+RewriteRule ^administrative-(.*)\.html$ inner_page.php?module=administrative&lang=$1 [L]
+
+RewriteRule ^lecturer-(.*)\.html$ inner_page.php?module=lecturer&lang=$1 [L]
+RewriteRule ^detail-(.*)\-(.*)\-(.*)\.html$ inner_page.php?module=lecturerdetail&pos=$1&id=$2&lang=$3 [L]
+
+RewriteRule ^student-(.*)\.html$ inner_page.php?module=student&lang=$1 [L]
+RewriteRule ^alumni-(.*)\.html$ inner_page.php?module=alumni&lang=$1 [L]
+
+RewriteRule ^news-(.*)\.html$ inner_page.php?module=news&lang=$1 [L]
+RewriteRule ^news_detail-(.*)\-(.*)\-(.*)\-(.*)\-(.*)\.html$ inner_page.php?module=news_detail&year=$1&month=$2&id=$3&seo=$4&lang=$5 [L]
+
+RewriteRule ^legaldoc-(.*)\.html$ inner_page.php?module=legaldoc&lang=$1 [L]
+RewriteRule ^download-(.*)\-(.*)\-(.*)\.html$ download.php?seo=$1&hashed=$2&lang=$3 [L]
+
+RewriteRule ^department-id-(.*)\-(.*)\.html$ inner_page.php?module=department&act=id&id=$1&lang=$2 [L]
+RewriteRule ^department-lecturer-(.*)\-(.*)\.html$ inner_page.php?module=department&act=lecturer&id=$1&lang=$2 [L]
+RewriteRule ^department-student-(.*)\-(.*)\.html$ inner_page.php?module=department&act=student&id=$1&lang=$2 [L]
+RewriteRule ^department-alumni-(.*)\-(.*)\.html$ inner_page.php?module=department&act=alumni&id=$1&lang=$2 [L]
+
+RewriteRule ^projectsresearch-(.*)\.html$ inner_page.php?module=projectsresearch&lang=$1 [L]
+RewriteRule ^detailprojectsresearch-(.*)\-(.*)\-(.*)\.html$ inner_page.php?module=detailprojects&seo=$1&id=$2&lang=$3 [L]
+
+RewriteRule ^publication-(.*)\.html$ inner_page.php?module=publication&lang=$1 [L]
+RewriteRule ^detailpublication-(.*)\-(.*)\-(.*)\.html$ inner_page.php?module=detailpublication&seo=$1&id=$2&lang=$3 [L]
+
+RewriteRule ^infrastructure-(.*)\.html$ inner_page.php?module=infrastructure&lang=$1 [L]
+
+RewriteRule ^communityservice-(.*)\.html$ inner_page.php?module=communityservice&lang=$1 [L]
+RewriteRule ^communityservice_detail-(.*)\-(.*)\-(.*)\-(.*)\-(.*)\.html$ inner_page.php?module=news_detail&year=$1&month=$2&id=$3&seo=$4&lang=$5 [L]
+
+RewriteRule ^academiccal-(.*)\.html$ inner_page.php?module=academiccal&lang=$1 [L]
+
+RewriteRule ^program-lang-(.*)\.html$ inner_page.php?module=program&act=lang&lang=$1 [L]
+RewriteRule ^program-detail-(.*)\-(.*)\-(.*)\.html$ inner_page.php?module=program&act=detail&seo=$1&id=$2&lang=$3 [L]
+
+RewriteRule ^announce-lang-(.*)\.html$ inner_page.php?module=announce&act=lang&lang=$1 [L]
+RewriteRule ^announce-detail-(.*)\-(.*)\-(.*)\.html$ inner_page.php?module=announce&act=detail&seo=$1&id=$2&lang=$3 [L]
+
+RewriteRule ^cooperation-lang-(.*)\.html$ inner_page.php?module=cooperation&act=lang&lang=$1 [L]
+RewriteRule ^cooperation-detail-(.*)\-(.*)\.html$ inner_page.php?module=cooperation&act=detail&id=$1&lang=$2 [L]
+
+RewriteRule ^projects-lang-(.*)\.html$ inner_page.php?module=projects&act=lang&lang=$1 [L]
+RewriteRule ^cooperation-detail-(.*)\-(.*)\.html$ inner_page.php?module=cooperation&act=detail&id=$1&lang=$2 [L]
+
+RewriteRule ^contact-(.*)\.html$ inner_page.php?module=contact&lang=$1 [L]
+
+</IfModule>
